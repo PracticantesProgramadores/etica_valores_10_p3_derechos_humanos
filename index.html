@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ética y Valores Grado 10 Periodo 3 - Derechos humanos en mi entorno</title>
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --surface-2: #f8fbfd;
+      --ink: #17212f;
+      --muted: #5f6d7b;
+      --line: #d7e2ea;
+      --blue: #1e7bbf;
+      --blue-deep: #164d86;
+      --green: #1b9a68;
+      --amber: #d58a1f;
+      --red: #c64b61;
+      --violet: #6651a8;
+      --shadow: 0 18px 40px rgba(26, 55, 85, 0.12);
+      --radius: 8px;
+      --font: "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font);
+      background:
+        linear-gradient(135deg, rgba(30, 123, 191, 0.16), transparent 32%),
+        linear-gradient(225deg, rgba(27, 154, 104, 0.14), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(26, 55, 85, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 170px;
+      max-width: 36vw;
+      height: auto;
+      display: block;
+    }
+
+    .title h1,
+    .title p,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .title h1 {
+      font-size: clamp(1.2rem, 2vw, 1.9rem);
+      color: var(--blue-deep);
+      letter-spacing: 0;
+    }
+
+    .title p {
+      margin-top: 4px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .scorebox {
+      display: grid;
+      gap: 4px;
+      min-width: 148px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .scorebox span {
+      color: var(--amber);
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 18px;
+      width: min(1440px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 18px 0 26px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .side {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      height: calc(100vh - 116px);
+      overflow: auto;
+      padding-right: 2px;
+    }
+
+    .panel-head {
+      padding: 16px 16px 8px;
+    }
+
+    .panel-body {
+      padding: 0 16px 16px;
+    }
+
+    h2 {
+      color: var(--blue-deep);
+      font-size: 1.18rem;
+    }
+
+    h3 {
+      color: var(--ink);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    p,
+    li {
+      line-height: 1.5;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .progress {
+      height: 12px;
+      border: 1px solid #c8d8e5;
+      border-radius: 999px;
+      background: #eaf1f7;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--amber));
+      transition: width 240ms ease;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav button {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      font-weight: 700;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      border-color: #83bdea;
+      background: #eef8ff;
+      transform: translateX(3px);
+    }
+
+    .nav button.done span {
+      background: #e7f7ef;
+      color: var(--green);
+    }
+
+    .nav span {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 28px;
+      border-radius: var(--radius);
+      background: #edf4fb;
+      color: var(--blue-deep);
+      font-weight: 800;
+    }
+
+    .badges {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .badges li {
+      padding: 9px 10px;
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius);
+      background: #f1fbf6;
+      color: #285d42;
+      font-size: 0.94rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 18px;
+      min-height: 420px;
+      margin-bottom: 18px;
+    }
+
+    .hero-main,
+    .hero-card {
+      padding: clamp(20px, 4vw, 38px);
+    }
+
+    .hero-main {
+      display: grid;
+      align-content: center;
+      background:
+        linear-gradient(135deg, rgba(30, 123, 191, 0.12), rgba(27, 154, 104, 0.08)),
+        var(--surface);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-main h2 {
+      max-width: 860px;
+      color: var(--blue-deep);
+      font-size: clamp(2rem, 4.5vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-main p {
+      max-width: 760px;
+      margin-top: 16px;
+      color: #26394b;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+    }
+
+    .hero-card {
+      display: grid;
+      align-content: center;
+      gap: 14px;
+      background: var(--surface);
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 10px;
+    }
+
+    .mission-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .mission {
+      display: none;
+      overflow: hidden;
+    }
+
+    .mission.active {
+      display: block;
+      animation: rise 220ms ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mission-header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: var(--accent, var(--blue));
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .mission h3 {
+      margin: 0;
+      color: var(--blue-deep);
+      font-size: 1.2rem;
+    }
+
+    .tag {
+      width: max-content;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft, #eef8ff);
+      color: var(--accent, var(--blue));
+      border: 1px solid rgba(30, 123, 191, 0.2);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .mission-body {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.55fr) minmax(0, 1fr) minmax(280px, 0.8fr);
+      gap: 16px;
+      padding: 16px;
+      background: var(--surface);
+    }
+
+    .mission-media {
+      position: relative;
+      min-height: 100%;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #eaf1f7;
+    }
+
+    .mission-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .mission-media.contain img {
+      object-fit: contain;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .mission-media figcaption {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--blue-deep);
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(26, 55, 85, 0.12);
+    }
+
+    .activity-text {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent, var(--blue));
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .activity-text p {
+      font-size: 1.02rem;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 10px;
+      padding: 15px;
+      border: 1px dashed #b9c9d6;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .workspace label {
+      color: var(--blue-deep);
+      font-weight: 800;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 13px;
+      border: 1px solid #bdd0df;
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--blue-deep);
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(26, 55, 85, 0.12);
+    }
+
+    .btn.primary {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+    }
+
+    .btn.warn {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--amber), #e0a84b);
+    }
+
+    .template-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .template-table th,
+    .template-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .template-table th {
+      background: #eef6fd;
+      color: var(--blue-deep);
+    }
+
+    .template-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .m1 { --accent: #1e7bbf; --accent-soft: #eef8ff; }
+    .m2 { --accent: #1b9a68; --accent-soft: #f1fbf6; }
+    .m3 { --accent: #6651a8; --accent-soft: #f4f0ff; }
+    .m4 { --accent: #d58a1f; --accent-soft: #fff7e8; }
+    .m5 { --accent: #c64b61; --accent-soft: #fff0f3; }
+    .m6 { --accent: #235c7d; --accent-soft: #eef6fa; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 20;
+      width: min(520px, calc(100% - 28px));
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: #142438;
+      color: #fff;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+
+      .scorebox {
+        justify-self: stretch;
+        text-align: left;
+      }
+
+      .layout,
+      .hero,
+      .mission-body {
+        grid-template-columns: 1fr;
+      }
+
+      .mission-media img {
+        min-height: 240px;
+      }
+
+      .side {
+        position: static;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .layout {
+        width: min(100% - 20px, 1440px);
+        padding-top: 10px;
+      }
+
+      .brand {
+        display: grid;
+      }
+
+      .brand img {
+        max-width: 220px;
+      }
+
+      .hero-main,
+      .hero-card {
+        padding: 16px;
+      }
+
+      .mission-header,
+      .mission-body {
+        padding: 12px;
+      }
+
+      .mission-header {
+        grid-template-columns: auto 1fr;
+      }
+
+      .tag {
+        grid-column: 1 / -1;
+      }
+
+      .btn-row {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-ciber-ucn.png" alt="Logo Cibercolegio UCN">
+      <div class="title">
+        <h1>Proyecto: Los derechos humanos en mi entorno</h1>
+        <p>Etica y Valores 10 P3</p>
+      </div>
+    </div>
+    <div class="muted"></div>
+    <div class="scorebox" aria-live="polite">
+      Puntos de avance
+      <span id="score">0</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side" aria-label="Panel de juego">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Mapa de misiones</h2>
+          <p class="muted" id="progressText">0 de 6 misiones completadas</p>
+          <div class="progress" aria-label="Progreso"><span id="progressBar"></span></div>
+        </div>
+        <div class="panel-body">
+          <nav class="nav" id="missionNav" aria-label="Navegacion de misiones"></nav>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Insignias</h2>
+        </div>
+        <div class="panel-body">
+          <ul class="badges" id="badges">
+            <li>Completa una misión para activar tu primera insignia.</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="panel hero" id="inicio">
+        <div class="hero-main">
+          <p class="eyebrow">Actividad de proyecto</p>
+          <h2>Los derechos humanos en mi entorno</h2>
+          <p>Avanza por seis misiones, reúne evidencias y construye una propuesta concreta para proteger un derecho humano en tu vida cotidiana.</p>
+          <div class="btn-row">
+            <button class="btn primary" type="button" id="startBtn">Iniciar ruta</button>
+            <button class="btn" type="button" id="resetBtn">Reiniciar avance</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img class="hero-image" src="assets/derechos-humanos-10p3/dignidad-derechos.png" alt="Ilustración sobre dignidad humana y derechos humanos">
+          <h2>Reglas del juego</h2>
+          <p class="muted">Cada misión completada suma 100 puntos y desbloquea una insignia. Usa los campos de trabajo como borrador personal; tu avance queda guardado en este navegador.</p>
+          <table class="template-table">
+            <tr><th>Nivel</th><th>Meta</th></tr>
+            <tr><td>Explorador</td><td>Identificar situaciones reales.</td></tr>
+            <tr><td>Analista</td><td>Relacionar derechos, causas y consecuencias.</td></tr>
+            <tr><td>Defensor</td><td>Diseñar una propuesta de accion.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="mission-grid" id="missions">
+        <article class="panel mission m1" id="mision-1" data-title="Observa tu entorno" data-badge="Explorador de entorno">
+          <div class="mission-header">
+            <div class="number">1</div>
+            <div>
+              <h3>Misión 1: Observa tu entorno</h3>
+              <p class="muted">Detecta derechos respetados o vulnerados.</p>
+            </div>
+            <span class="tag">100 puntos</span>
+          </div>
+          <div class="mission-body">
+            <figure class="mission-media">
+              <img src="assets/derechos-humanos-10p3/dignidad-derechos.png" alt="Estudiantes reflexionando sobre derechos humanos en su entorno">
+              <figcaption>Observa la realidad cercana</figcaption>
+            </figure>
+            <div class="activity-text">
+              <p>Observa situaciones de tu vida cotidiana (familia, colegio, barrio o comunidad) e identifica tres en las que un derecho humano sea respetado o vulnerado. Registra cada situación en una tabla indicando qué ocurrió y por qué consideras que se trata de un derecho respetado o vulnerado.</p>
+            </div>
+            <div class="workspace">
+              <label for="m1notes">Borrador de la tabla</label>
+              <table class="template-table">
+                <tr><th>Situación</th><th>¿Qué ocurrió?</th><th>¿Por qué?</th></tr>
+                <tr><td>1</td><td></td><td></td></tr>
+                <tr><td>2</td><td></td><td></td></tr>
+                <tr><td>3</td><td></td><td></td></tr>
+              </table>
+              <div class="btn-row">
+                <button class="btn primary" type="button" data-complete="0">Completar misión</button>
+                <button class="btn" type="button" data-next>Ir a misión 2</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel mission m2" id="mision-2" data-title="Clasifica derechos" data-badge="Clasificador de derechos">
+          <div class="mission-header">
+            <div class="number">2</div>
+            <div>
+              <h3>Misión 2: Clasifica derechos</h3>
+              <p class="muted">Elige la situación que desarrollarás.</p>
+            </div>
+            <span class="tag">100 puntos</span>
+          </div>
+          <div class="mission-body">
+            <figure class="mission-media contain">
+              <img src="assets/derechos-humanos-10p3/clasificacion-derechos.png" alt="Estudiante clasificando derechos humanos">
+              <figcaption>Identifica y clasifica el derecho</figcaption>
+            </figure>
+            <div class="activity-text">
+              <p>Retoma las tres situaciones de la actividad anterior. Identifica el derecho humano presente en cada una y clasifícalo como derecho civil y político o derecho social, económico y cultural. Elige una de las situaciones para continuar desarrollándola en las siguientes actividades y explica brevemente por qué la seleccionaste.</p>
+            </div>
+            <div class="workspace">
+              <label for="m2notes">Clasificación y elección</label>
+              <table class="template-table">
+                <tr><th>Situación</th><th>Derecho humano</th><th>Clasificación</th></tr>
+                <tr><td>1</td><td></td><td></td></tr>
+                <tr><td>2</td><td></td><td></td></tr>
+                <tr><td>3</td><td></td><td></td></tr>
+              </table>
+              <div class="btn-row">
+                <button class="btn" type="button" data-prev>Volver a misión 1</button>
+                <button class="btn primary" type="button" data-complete="1">Completar misión</button>
+                <button class="btn" type="button" data-next>Ir a misión 3</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel mission m3" id="mision-3" data-title="Organiza consecuencias" data-badge="Creador de organizadores">
+          <div class="mission-header">
+            <div class="number">3</div>
+            <div>
+              <h3>Misión 3: Organiza consecuencias</h3>
+              <p class="muted">Conecta persona, familia y sociedad.</p>
+            </div>
+            <span class="tag">100 puntos</span>
+          </div>
+          <div class="mission-body">
+            <figure class="mission-media contain">
+              <img src="assets/derechos-humanos-10p3/organizador-consecuencias.png" alt="Organizador gráfico de consecuencias de los derechos humanos">
+              <figcaption>Construye tu organizador gráfico</figcaption>
+            </figure>
+            <div class="activity-text">
+              <p>Con la situación elegida, elabora un organizador gráfico (mapa conceptual, cuadro sinóptico, espina de pescado, etc.) donde expliques qué consecuencias genera la vulneración o el respeto de ese derecho para la persona afectada, su familia y la sociedad. Finaliza con una reflexión de un párrafo sobre la importancia de proteger ese derecho.</p>
+            </div>
+            <div class="workspace">
+              <label for="m3notes">Plan del organizador gráfico</label>
+              <table class="template-table">
+                <tr><th>Persona afectada</th><th>Familia</th><th>Sociedad</th></tr>
+                <tr><td></td><td></td><td></td></tr>
+              </table>
+              <div class="btn-row">
+                <button class="btn" type="button" data-prev>Volver a misión 2</button>
+                <button class="btn primary" type="button" data-complete="2">Completar misión</button>
+                <button class="btn" type="button" data-next>Ir a misión 4</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel mission m4" id="mision-4" data-title="Analiza una noticia" data-badge="Investigador de actualidad">
+          <div class="mission-header">
+            <div class="number">4</div>
+            <div>
+              <h3>Misión 4: Analiza una noticia</h3>
+              <p class="muted">Relaciona tu entorno con un caso reciente.</p>
+            </div>
+            <span class="tag">100 puntos</span>
+          </div>
+          <div class="mission-body">
+            <figure class="mission-media">
+              <img src="assets/derechos-humanos-10p3/analisis-noticia.png" alt="Estudiante analizando una noticia sobre derechos humanos">
+              <figcaption>Conecta tu caso con la actualidad</figcaption>
+            </figure>
+            <div class="activity-text">
+              <p>Busca una noticia, artículo de prensa o informe reciente relacionado con el mismo derecho trabajado. Elabora una ficha de análisis donde respondas: ¿qué ocurrió?, ¿qué derecho está involucrado?, ¿cuáles fueron las causas?, ¿cuáles fueron las consecuencias? y ¿qué relación encuentras entre ese caso y la situación de tu entorno?</p>
+            </div>
+            <div class="workspace">
+              <table class="template-table">
+                <tr><th>¿Qué ocurrió?</th><td></td></tr>
+                <tr><th>Derecho involucrado</th><td></td></tr>
+                <tr><th>Causas</th><td></td></tr>
+                <tr><th>Consecuencias</th><td></td></tr>
+                <tr><th>Relación con tu entorno</th><td></td></tr>
+              </table>
+              <div class="btn-row">
+                <button class="btn" type="button" data-prev>Volver a misión 3</button>
+                <button class="btn primary" type="button" data-complete="3">Completar misión</button>
+                <button class="btn" type="button" data-next>Ir a misión 5</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel mission m5" id="mision-5" data-title="Reconoce un defensor" data-badge="Cronista de defensores">
+          <div class="mission-header">
+            <div class="number">5</div>
+            <div>
+              <h3>Misión 5: Reconoce un defensor</h3>
+              <p class="muted">Aprende de una persona que trabajó por ese derecho.</p>
+            </div>
+            <span class="tag">100 puntos</span>
+          </div>
+          <div class="mission-body">
+            <figure class="mission-media">
+              <img src="assets/derechos-humanos-10p3/defensor-derechos.png" alt="Estudiante investigando una persona defensora de derechos humanos">
+              <figcaption>Reconoce a quienes defienden derechos</figcaption>
+            </figure>
+            <div class="activity-text">
+              <p>Investiga una persona que haya trabajado por la defensa del derecho que has venido analizando. Elabora una ficha con su nombre, contexto, principales acciones, logros y un aprendizaje que puedas aplicar para contribuir al respeto de ese derecho en tu entorno.</p>
+            </div>
+            <div class="workspace">
+              <label for="m5notes">Ficha del defensor o defensora</label>
+              <table class="template-table">
+                <tr><th>Nombre</th><td></td></tr>
+                <tr><th>Contexto</th><td></td></tr>
+                <tr><th>Principales acciones</th><td></td></tr>
+                <tr><th>Logros</th><td></td></tr>
+                <tr><th>Aprendizaje aplicable</th><td></td></tr>
+              </table>
+              <div class="btn-row">
+                <button class="btn" type="button" data-prev>Volver a misión 4</button>
+                <button class="btn primary" type="button" data-complete="4">Completar misión</button>
+                <button class="btn" type="button" data-next>Ir a misión 6</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel mission m6" id="mision-6" data-title="Diseña una propuesta" data-badge="Defensor de derechos humanos">
+          <div class="mission-header">
+            <div class="number">6</div>
+            <div>
+              <h3>Misión 6: Diseña una propuesta</h3>
+              <p class="muted">Convierte tu investigación en acción.</p>
+            </div>
+            <span class="tag">100 puntos</span>
+          </div>
+          <div class="mission-body">
+            <figure class="mission-media contain">
+              <img src="assets/derechos-humanos-10p3/propuesta-comunitaria.png" alt="Estudiantes diseñando una propuesta comunitaria de derechos humanos">
+              <figcaption>Transforma la investigación en acción</figcaption>
+            </figure>
+            <div class="activity-text">
+              <p>Con base en toda la información recopilada durante el proyecto, diseña una propuesta para contribuir al respeto del derecho humano analizado. La propuesta debe incluir: descripción del problema, acciones que pueden realizarse, personas que podrían participar, recursos necesarios y resultados esperados. Finaliza con una reflexión sobre cómo puedes aportar desde tu vida cotidiana a la protección de los derechos humanos.</p>
+            </div>
+            <div class="workspace">
+              <label for="m6notes">Propuesta final</label>
+              <table class="template-table">
+                <tr><th>Descripción del problema</th><td></td></tr>
+                <tr><th>Acciones</th><td></td></tr>
+                <tr><th>Personas que podrían participar</th><td></td></tr>
+                <tr><th>Recursos necesarios</th><td></td></tr>
+                <tr><th>Resultados esperados</th><td></td></tr>
+              </table>
+              <div class="btn-row">
+                <button class="btn" type="button" data-prev>Volver a misión 5</button>
+                <button class="btn primary" type="button" data-complete="5">Completar misión</button>
+                <button class="btn warn" type="button" id="printBtn">Preparar para imprimir</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const missions = [...document.querySelectorAll(".mission")];
+    const nav = document.getElementById("missionNav");
+    const score = document.getElementById("score");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const badges = document.getElementById("badges");
+    const toast = document.getElementById("toast");
+    const stateKey = "derechos-humanos-10p3-state";
+    let completed = new Set(JSON.parse(localStorage.getItem(stateKey) || "[]"));
+    let activeMission = 0;
+
+    missions.forEach((mission, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = `<span>${index + 1}</span>${mission.dataset.title}`;
+      button.addEventListener("click", () => setActiveMission(index, true));
+      nav.appendChild(button);
+    });
+
+    document.querySelectorAll("[data-complete]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.complete);
+        completed.add(index);
+        localStorage.setItem(stateKey, JSON.stringify([...completed]));
+        showToast(`Misión ${index + 1} completada. Has ganado 100 puntos.`);
+        updateHud();
+      });
+    });
+
+    document.querySelectorAll("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => setActiveMission(activeMission + 1, true));
+    });
+
+    document.querySelectorAll("[data-prev]").forEach((button) => {
+      button.addEventListener("click", () => setActiveMission(activeMission - 1, true));
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      completed = new Set();
+      localStorage.removeItem(stateKey);
+      showToast("Avance reiniciado. Puedes comenzar de nuevo.");
+      updateHud();
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      setActiveMission(0, true);
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    function updateHud() {
+      const count = completed.size;
+      const total = missions.length;
+      score.textContent = count * 100;
+      progressText.textContent = `${count} de ${total} misiones completadas`;
+      progressBar.style.width = `${(count / total) * 100}%`;
+      [...nav.children].forEach((button, index) => {
+        button.classList.toggle("done", completed.has(index));
+        button.classList.toggle("active", index === activeMission);
+      });
+      renderBadges();
+    }
+
+    function setActiveMission(index, shouldScroll = false) {
+      activeMission = Math.max(0, Math.min(index, missions.length - 1));
+      missions.forEach((mission, missionIndex) => {
+        mission.classList.toggle("active", missionIndex === activeMission);
+      });
+      updateHud();
+      if (shouldScroll) {
+        missions[activeMission].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderBadges() {
+      if (!completed.size) {
+        badges.innerHTML = "<li>Completa una misión para activar tu primera insignia.</li>";
+        return;
+      }
+      badges.innerHTML = [...completed]
+        .sort((a, b) => a - b)
+        .map((index) => `<li>${missions[index].dataset.badge}</li>`)
+        .join("");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    setActiveMission(0);
+  </script>
+</body>
+</html>
